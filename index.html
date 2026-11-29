@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gruzberg.ru</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-start: #F0F4F8; /* Бледно-голубой */
+            --bg-end: #E2EAF1;
+            --text-color: #2C302E;
+            --text-muted: #5A6472;
+            --accent: #4A6B5D;
+            --plaque-bg: #FFFFFF;
+            --note-bg: rgba(255, 255, 255, 0.6);
+            --shadow: 0 10px 30px rgba(44, 48, 46, 0.06);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+            color: var(--text-color);
+            font-family: 'Manrope', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            max-width: 1040px;
+            width: 100%;
+            padding: 40px;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        /* Левая колонка - Семейный сайт */
+        .family-side {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            padding-top: 20px;
+        }
+
+        .plaque {
+            background: var(--plaque-bg);
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            display: inline-block;
+            align-self: flex-start;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .plaque h1 {
+            font-family: 'Lora', serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin: 0;
+            letter-spacing: 0.02em;
+            color: var(--text-color);
+        }
+
+        /* Блок для "секретных" заметок */
+        .secret-block {
+            background: var(--note-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1.5px dashed var(--accent);
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+        }
+
+        .secret-title {
+            font-family: 'Lora', serif;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .secret-title::before {
+            content: '✦';
+            font-size: 1.2rem;
+        }
+
+        .secret-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* Правая колонка - Карточка Ольги */
+        .olga-card {
+            flex: 0 0 340px;
+            background: #FFFFFF;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            text-align: center;
+        }
+
+        .olga-card img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        /* Ссылка на сайт Ольги */
+        .site-link {
+            display: block;
+            padding: 14px 20px;
+            background: transparent;
+            color: var(--accent);
+            border: 1.5px solid var(--accent);
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .site-link:hover {
+            background: var(--accent);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(74, 107, 93, 0.2);
+        }
+
+        /* Мобильная версия */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                padding: 30px 20px;
+                gap: 40px;
+            }
+
+            .family-side {
+                width: 100%;
+                order: 2; /* Семейный блок уходит вниз */
+            }
+
+            .olga-card {
+                flex: 0 0 auto;
+                width: 100%;
+                max-width: 340px;
+                margin: 0 auto;
+                order: 1; /* Карточка Ольги поднимается наверх */
+            }
+
+            .plaque {
+                align-self: stretch;
+                text-align: center;
+            }
+
+            .plaque h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Левая сторона: информация о корневом сайте -->
+        <div class="family-side">
+            <div class="plaque">
+                <h1>Gruzberg.ru</h1>
+            </div>
+
+            <div class="secret-block">
+                <div class="secret-title">Заметки</div>
+                <p class="secret-text">
+                    
+                    <em>«Что день грядущий мне готовит?<br>
+			Его мой взор напрасно ловит...»</em>
+                </p>
+            </div>
+        </div>
+
+        <!-- Правая сторона: Карточка Ольги с фото и ссылкой -->
+        <div class="olga-card">
+            <img src="images/olgagruzberg1.jpg" alt="Ольга Грузберг">
+            <a href="https://olga.gruzberg.ru" class="site-link" target="_blank" rel="noopener noreferrer">
+                сайт olga.gruzberg.ru
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>
